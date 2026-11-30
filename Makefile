@@ -40,7 +40,9 @@ else
   LYCHEE ?= lychee
 endif
 
-LYCHEE_FLAGS := --no-progress --root-dir $(PUBLIC) --include-fragments
+# --index-files: a link to a folder (/cli/upload-junit/#inputs) is checked in its index.html,
+# fragment included, and the folder must have one.
+LYCHEE_FLAGS := --no-progress --root-dir $(PUBLIC) --include-fragments --index-files index.html
 
 .PHONY: build serve check check-links check-links-external clean tools
 

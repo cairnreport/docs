@@ -5,9 +5,13 @@
       <span>{{ site.Title }}</span>
     </a>
     <nav class="nav" aria-label="Main">
+      {{- /* Regular pages with nav: false (the cairn command pages) are linked from their
+             section page instead; the cairn section page (content/cli/_index.md) is listed. */}}
       {{- $current := . }}
-      {{- range site.RegularPages.ByWeight }}
-      <a href="{{ .RelPermalink }}"{{ if eq . $current }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+      {{- $pages := where site.RegularPages "Params.nav" "ne" false }}
+      {{- with site.GetPage "/cli" }}{{ $pages = $pages | append . }}{{ end }}
+      {{- range $pages.ByWeight }}
+      <a href="{{ .RelPermalink }}"{{ if or (eq . $current) (and .IsSection ($current.IsDescendant .)) }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
       {{- end }}
       <a href="{{ site.Params.source }}">GitHub</a>
     </nav>
