@@ -13,6 +13,12 @@ to a Cairn Report server. Each format has two commands:
 - `cairn convert <format>` only converts. It writes a `cairn-report/v1` document that you can
   inspect, or upload later with `cairn upload raw`.
 
+## Platforms
+
+Cairn reporters run on Linux and macOS. On Windows, run them in a Linux container: Docker
+(`docker run --rm -v "${PWD}:/work" -w /work ghcr.io/cairnreport/cairn upload junit --files 'reports/*.xml'`)
+or a Linux distribution under WSL 2. Native Windows support is planned.
+
 ## Test results
 
 | Format | Upload | Convert | First version |
