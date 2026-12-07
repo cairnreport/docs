@@ -26,6 +26,12 @@ or a Linux distribution under WSL 2. Native Windows support is planned.
 | JUnit XML (any language) | [`cairn upload junit`](/cli/upload-junit/) | [`cairn convert junit`](/cli/convert-junit/) | 0.3.0 |
 | `go test -json` | [`cairn upload gotest`](/cli/upload-gotest/) | [`cairn convert gotest`](/cli/convert-gotest/) | 0.3.0 |
 
+## Coverage
+
+| Format | Upload | Convert | First version |
+|---|---|---|---|
+| LCOV, Cobertura XML, JaCoCo XML, Go coverprofile | [`cairn upload coverage`](/cli/upload-coverage/) | [`cairn convert coverage`](/cli/convert-coverage/) | 0.4.0 |
+
 ## Exit codes
 
 The same rules apply to every command:
