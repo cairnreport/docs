@@ -11,7 +11,7 @@ SHELL := /bin/bash
 # renovate: datasource=github-releases depName=gohugoio/hugo
 HUGO_VERSION := v0.170.1
 # renovate: datasource=github-releases depName=lycheeverse/lychee versioning=regex:^lychee-v(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)$
-LYCHEE_VERSION := lychee-v0.24.2
+LYCHEE_VERSION := lychee-v0.25.0
 
 TOOLS := $(CURDIR)/.tools
 PUBLIC := $(CURDIR)/public
